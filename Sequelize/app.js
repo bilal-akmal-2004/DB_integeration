@@ -1,18 +1,18 @@
-const { sequelize } = require("./models");
+const { sequelize, User, Post } = require("./models");
 
 async function createUserWithPost() {
   const t = await sequelize.transaction();
 
   try {
-    const user = await User.create({ name: "Ali" }, { transaction: t });
-
-    const post = await Post.create(
-      { title: "Hello", userId: user.id },
-      { transaction: t },
-    );
-
+    console.log(await Post.findAll());
     await t.commit();
+
+    console.log("✅ Transaction successful!");
   } catch (error) {
     await t.rollback();
+
+    console.error("❌ Error:", error.message);
   }
 }
+
+createUserWithPost();
