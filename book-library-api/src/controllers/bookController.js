@@ -4,6 +4,14 @@ const {
   createBookSchema,
   updateBookSchema,
 } = require("../validations/bookValidation");
+// Add these imports at the top of the file
+const {
+  uploadBookCover,
+  deleteBookCover,
+  updateBookCover,
+} = require("../services/bookCoverService");
+const { handleMulterError } = require("../middleware/uploadMiddleware");
+
 const { AppError } = require("../middleware/errorHandler");
 const { Op } = require("sequelize");
 
@@ -329,6 +337,18 @@ exports.updateBook = async (req, res, next) => {
     if (value.language) updateData.language = value.language;
     if (value.authorId) updateData.authorId = value.authorId;
 
+    // Handle cover image update if a new file is provided
+    if (req.file) {
+      // Delete old cover
+      if (book.coverImageUrl) {
+        await deleteBookCover(book.coverImageUrl);
+      }
+
+      // Upload new cover
+      const uploadResult = await uploadBookCover(req.file, id);
+      updateData.coverImageUrl = uploadResult.publicUrl;
+    }
+
     // Update book
     await book.update(updateData, { transaction });
 
@@ -386,6 +406,7 @@ exports.updateBook = async (req, res, next) => {
 // @desc    Delete book
 // @route   DELETE /api/books/:id
 // @access  Public
+// Update the deleteBook method to handle cover deletion
 exports.deleteBook = async (req, res, next) => {
   const transaction = await sequelize.transaction();
 
@@ -398,7 +419,13 @@ exports.deleteBook = async (req, res, next) => {
       throw new AppError("Book not found", 404);
     }
 
-    // Remove category associations first (if any)
+    // Delete cover image from GCS if exists
+    if (book.coverImageUrl) {
+      await deleteBookCover(book.coverImageUrl);
+      logger.info(`Cover deleted for book: ${book.title} (${id})`);
+    }
+
+    // Remove category associations first
     await book.setCategories([], { transaction });
 
     // Delete book
@@ -560,6 +587,131 @@ exports.getBookStats = async (req, res, next) => {
         booksByLanguage,
         booksByYear,
         averagePages: Math.round(averagePages.dataValues.avgPages) || 0,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Add these new controller methods
+
+// @desc    Upload cover image for a book
+// @route   POST /api/books/:id/cover
+// @access  Public
+exports.uploadBookCover = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    // Check if book exists
+    const book = await Book.findByPk(id);
+    if (!book) {
+      throw new AppError("Book not found", 404);
+    }
+
+    // Check if file was uploaded
+    if (!req.file) {
+      throw new AppError(
+        "No file uploaded. Please provide a cover image.",
+        400,
+      );
+    }
+
+    // Upload cover to GCS
+    const uploadResult = await uploadBookCover(req.file, id);
+
+    // Delete old cover if exists
+    if (book.coverImageUrl) {
+      await deleteBookCover(book.coverImageUrl);
+    }
+
+    // Update book with new cover URL
+    await book.update({ coverImageUrl: uploadResult.publicUrl });
+
+    logger.info(`Cover uploaded for book: ${book.title} (${id})`);
+
+    res.status(200).json({
+      success: true,
+      message: "Book cover uploaded successfully",
+      data: {
+        coverImageUrl: uploadResult.publicUrl,
+        fileName: uploadResult.fileName,
+        size: uploadResult.size,
+        mimeType: uploadResult.mimeType,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Delete cover image for a book
+// @route   DELETE /api/books/:id/cover
+// @access  Public
+exports.deleteBookCover = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    // Check if book exists
+    const book = await Book.findByPk(id);
+    if (!book) {
+      throw new AppError("Book not found", 404);
+    }
+
+    // Check if book has a cover
+    if (!book.coverImageUrl) {
+      throw new AppError("This book does not have a cover image", 404);
+    }
+
+    // Delete cover from GCS
+    const deleteResult = await deleteBookCover(book.coverImageUrl);
+
+    if (!deleteResult.success) {
+      throw new AppError("Failed to delete cover image from storage", 500);
+    }
+
+    // Update book to remove cover URL
+    await book.update({ coverImageUrl: null });
+
+    logger.info(`Cover deleted for book: ${book.title} (${id})`);
+
+    res.status(200).json({
+      success: true,
+      message: "Book cover deleted successfully",
+      data: null,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Get book cover details
+// @route   GET /api/books/:id/cover
+// @access  Public
+exports.getBookCover = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    // Check if book exists
+    const book = await Book.findByPk(id, {
+      attributes: ["id", "title", "coverImageUrl"],
+    });
+
+    if (!book) {
+      throw new AppError("Book not found", 404);
+    }
+
+    if (!book.coverImageUrl) {
+      throw new AppError("This book does not have a cover image", 404);
+    }
+
+    res.status(200).json({
+      success: true,
+      data: {
+        bookId: book.id,
+        title: book.title,
+        coverImageUrl: book.coverImageUrl,
+        hasCover: true,
       },
     });
   } catch (error) {
