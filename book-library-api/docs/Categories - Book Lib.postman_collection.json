@@ -1,0 +1,191 @@
+{
+  "info": {
+    "_postman_id": "e96f09a0-2d47-4b63-8c3f-4548197c5c1d",
+    "name": "Categories - Book Lib",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45484968",
+    "_collection_link": "https://go.postman.co/collection/45484968-e96f09a0-2d47-4b63-8c3f-4548197c5c1d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Category",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    // \"name\": \"Young Adult\",\r\n    // \"description\": \"Fiction targeted at adolescents and young adults\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}categories",
+          "host": [
+            "{{baseUrl}}categories"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get with limit",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}categories?page=1&limit=5",
+          "host": [
+            "{{baseUrl}}categories"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get with search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}categories?search=History",
+          "host": [
+            "{{baseUrl}}categories"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "History"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get category with books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}categories?includeBooks=true",
+          "host": [
+            "{{baseUrl}}categories"
+          ],
+          "query": [
+            {
+              "key": "includeBooks",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get with id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}categories/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+          "host": [
+            "{{baseUrl}}categories"
+          ],
+          "path": [
+            "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Category",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"description\": \"Updated: All the books are based on the Fiction and creativity.\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}categories/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+          "host": [
+            "{{baseUrl}}categories"
+          ],
+          "path": [
+            "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Book Count",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}categories/stats",
+          "host": [
+            "{{baseUrl}}categories"
+          ],
+          "path": [
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Category",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}categories/a6ceb2d6-3c9f-4949-a886-cdeb18a55329",
+          "host": [
+            "{{baseUrl}}categories"
+          ],
+          "path": [
+            "a6ceb2d6-3c9f-4949-a886-cdeb18a55329"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}

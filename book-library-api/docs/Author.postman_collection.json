@@ -1,0 +1,177 @@
+{
+  "info": {
+    "_postman_id": "c55f049a-d33c-465f-86a0-29862bdb87ec",
+    "name": "Author",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45484968",
+    "_collection_link": "https://go.postman.co/collection/45484968-c55f049a-d33c-465f-86a0-29862bdb87ec?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Authors",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}authors",
+          "host": [
+            "{{baseUrl}}authors"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Authors",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}authors?search=Tolk",
+          "host": [
+            "{{baseUrl}}authors"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "Tolk"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search By ID",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}authors/11111111-1111-1111-1111-111111111111",
+          "host": [
+            "{{baseUrl}}authors"
+          ],
+          "path": [
+            "11111111-1111-1111-1111-111111111111"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Authors",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    // \"bio\": \"Updated bio: British author and philanthropist...\",\r\n    // \"nationality\": \"United Kingdom\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}authors/11111111-1111-1111-1111-111111111111",
+          "host": [
+            "{{baseUrl}}authors"
+          ],
+          "path": [
+            "11111111-1111-1111-1111-111111111111"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Author",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "// this is the aoft delete, that user deleteAt table column updates ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}authors/11111111-1111-1111-1111-111111111111",
+          "host": [
+            "{{baseUrl}}authors"
+          ],
+          "path": [
+            "11111111-1111-1111-1111-111111111111"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}

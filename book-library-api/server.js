@@ -4,6 +4,8 @@ require("dotenv").config();
 // Import dependencies
 const express = require("express");
 const cors = require("cors");
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpecs = require("./src/config/swagger");
 
 // Import custom modules (we'll create these later)
 const { logger } = require("./src/utils/logger");
@@ -57,6 +59,23 @@ app.get("/db-test", async (req, res) => {
   }
 });
 
+// Swagger documentation
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpecs, {
+    explorer: true,
+    customCss: ".swagger-ui .topbar { display: none }",
+    customSiteTitle: "Book Library API Documentation",
+  }),
+);
+
+// Add a route to serve swagger.json
+app.get("/api-docs.json", (req, res) => {
+  res.setHeader("Content-Type", "application/json");
+  res.send(swaggerSpecs);
+});
+
 // Use routes
 app.use("/api/authors", authorRoutes);
 app.use("/api/categories", categoryRoutes);
@@ -94,9 +113,3 @@ const startServer = async () => {
 
 // Start the server
 startServer();
-
-// app.listen(PORT, () => {
-//   console.log(`Server is running on port ${PORT}`);
-//   console.log(`Health check: http://localhost:${PORT}/health`);
-//   logger.info(`Server started on port ${PORT}`);
-// });
